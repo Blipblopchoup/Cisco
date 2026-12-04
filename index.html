@@ -1,105 +1,366 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jesslyn | Data Analyst Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f6f9;
-            color: #333;
-        }
-        header {
-            background: #172554;
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        nav {
-            background: #1e3a8a;
-            text-align: center;
-            padding: 15px;
-        }
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-        }
-        section {
-            background: white;
-            max-width: 850px;
-            margin: 25px auto;
-            padding: 25px;
-            border-radius: 10px;
-        }
-        h2 { color: #1e3a8a; }
-        footer {
-            background: #172554;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jesslyn Hadrina Anthony — Information Technology student and aspiring data analyst and software developer.">
+  <title>Jesslyn Hadrina Anthony | Portfolio</title>
+  <style>
+    :root {
+      --navy: #14213d;
+      --blue: #3157a4;
+      --sky: #eaf1ff;
+      --ink: #202938;
+      --muted: #64748b;
+      --paper: #f6f8fc;
+      --white: #ffffff;
+      --line: #e3e8f1;
+      --accent: #72a6ff;
+      --shadow: 0 18px 45px rgba(20, 33, 61, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:68px; gap:20px; }
+    .brand { color:var(--navy); font-weight:800; letter-spacing:.02em; }
+    .navlinks { display:flex; gap:22px; flex-wrap:wrap; font-size:.92rem; }
+    .navlinks a { color:#475569; font-weight:600; }
+    .hero {
+      color:white; background: radial-gradient(circle at 82% 20%, #426ab3 0, transparent 32%),
+        linear-gradient(135deg, #101d38, #203e72);
+      padding:94px 0 86px; overflow:hidden;
+    }
+    .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; color:#c8dcff; font-weight:800; }
+    h1 { font-size:clamp(2.5rem, 6vw, 4.8rem); line-height:1.06; letter-spacing:-.045em; margin:14px 0 18px; max-width:820px; }
+    .hero p { max-width:720px; color:#e1eaff; font-size:1.12rem; margin:0 0 28px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border-radius:999px; font-weight:750; border:1px solid transparent; }
+    .btn.primary { background:white; color:var(--navy); }
+    .btn.ghost { color:white; border-color:rgba(255,255,255,.45); }
+    .btn:hover { text-decoration:none; transform:translateY(-1px); }
+    section { padding:66px 0; }
+    .section-head { margin-bottom:26px; }
+    .kicker { color:var(--blue); font-size:.75rem; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
+    h2 { color:var(--navy); font-size:clamp(1.8rem, 4vw, 2.5rem); letter-spacing:-.035em; line-height:1.2; margin:8px 0; }
+    .lead { color:var(--muted); max-width:760px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:24px; align-items:stretch; }
+    .panel, .card { background:var(--white); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
+    .panel { padding:28px; }
+    .facts { display:grid; gap:14px; }
+    .fact { padding:16px 18px; border-radius:15px; background:var(--sky); }
+    .fact strong { display:block; color:var(--navy); font-size:1.05rem; }
+    .fact span { color:var(--muted); font-size:.9rem; }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .skill { background:white; border:1px solid var(--line); padding:20px; border-radius:16px; }
+    .skill h3 { margin:0 0 8px; color:var(--navy); font-size:1rem; }
+    .skill p { margin:0; color:var(--muted); font-size:.93rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .chip { background:var(--sky); color:#24447f; border-radius:999px; padding:5px 10px; font-size:.8rem; font-weight:700; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .project { padding:24px; }
+    .project .tag { color:var(--blue); font-size:.75rem; font-weight:850; text-transform:uppercase; letter-spacing:.1em; }
+    .project h3 { color:var(--navy); margin:8px 0; font-size:1.2rem; }
+    .project p { color:var(--muted); margin:0; }
+    .timeline { display:grid; gap:16px; }
+    .timeline-item { padding:22px 24px; border-left:4px solid var(--accent); }
+    .timeline-item h3 { color:var(--navy); margin:0; }
+    .meta { color:var(--blue); font-weight:750; font-size:.88rem; margin:3px 0 10px; }
+    .timeline-item ul { margin:8px 0 0; padding-left:20px; color:var(--muted); }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .simple-list { margin:10px 0 0; padding-left:20px; color:var(--muted); }
+    .contact { background:var(--navy); color:white; padding:58px 0; }
+    .contact h2 { color:white; }
+    .contact p { color:#d5e1f5; }
+    .contact a { color:white; text-decoration:underline; }
+    footer { text-align:center; padding:22px; color:var(--muted); font-size:.88rem; }
+    @media (max-width:760px) {
+      .nav { align-items:flex-start; flex-direction:column; padding:14px 0; }
+      .navlinks { gap:13px; }
+      .hero { padding:70px 0; }
+      .about-grid, .skill-grid, .project-grid, .two-col { grid-template-columns:1fr; }
+      section { padding:48px 0; }
+    }
+  </style>
 </head>
 <body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">JESSLYN HADRINA</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#coursework">Coursework</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
 
-<header>
-    <h1>Hello, I'm Jesslyn!</h1>
-    <p>Aspiring Data Analyst | Information Technology</p>
-    <p>Welcome to my personal portfolio.</p>
-</header>
+  <header class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow">Information Technology · Data · Software</div>
+      <h1>Hi, I'm Jesslyn Hadrina Anthony.</h1>
+      <p>
+        An Information Technology student at Universiti Teknologi PETRONAS with hands-on
+        experience in software development, database management, ETL processes and
+        data visualization. I enjoy turning technical challenges into practical solutions.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my work</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jesslynhadrina/" target="_blank" rel="noopener">LinkedIn profile</a>
+      </div>
+    </div>
+  </header>
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-</nav>
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">A little about me</div>
+          <h2>Curious about technology. Focused on useful outcomes.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I am pursuing a Bachelor of Information Technology (Honours) at
+              Universiti Teknologi PETRONAS. My interests include software and web
+              development, database systems, data engineering and analytics.
+            </p>
+            <p>
+              During my industrial training at TF AMD Microelectronics (Penang) Sdn. Bhd.,
+              I have gained practical exposure to Python-based applications, SQL Server,
+              ETL workflows, dashboards, enterprise systems, testing and debugging.
+              I value continuous learning, thoughtful problem-solving and clear communication.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>Education</strong><span>Bachelor of Information Technology (Honours), UTP</span></div>
+            <div class="fact"><strong>Industry experience</strong><span>IT Intern · TF AMD Microelectronics (Penang)</span></div>
+            <div class="fact"><strong>Languages</strong><span>English · Malay · Tamil</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am an Information Technology student interested in
-        data analytics, programming and database management.
-        I enjoy using data to discover insights and solve problems.
-    </p>
-</section>
+    <section id="skills" style="background:#eef2f9">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Technical toolkit</div>
+          <h2>Skills & technologies</h2>
+          <p class="lead">A selection of technologies and capabilities from my academic and industrial experience.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill"><h3>Programming & development</h3><p>Building applications and working with code.</p><div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">R</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Flask</span><span class="chip">.NET</span><span class="chip">VB</span></div></article>
+          <article class="skill"><h3>Data & databases</h3><p>Working with relational data, integration and quality.</p><div class="chips"><span class="chip">SQL Server</span><span class="chip">SSIS</span><span class="chip">ETL Testing</span><span class="chip">Data Cleaning</span><span class="chip">Pandas</span></div></article>
+          <article class="skill"><h3>Analytics & visualization</h3><p>Presenting information through reports and dashboards.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Excel</span></div></article>
+          <article class="skill"><h3>Enterprise systems</h3><p>Exposure to manufacturing and label-design systems.</p><div class="chips"><span class="chip">Camstar</span><span class="chip">CodeSoft</span></div></article>
+          <article class="skill"><h3>Cloud & cybersecurity</h3><p>Foundational experience through learning and simulations.</p><div class="chips"><span class="chip">AWS</span><span class="chip">Wireshark</span><span class="chip">FTK Imager</span><span class="chip">Digital Forensics</span></div></article>
+          <article class="skill"><h3>Hardware & IoT</h3><p>Exploring connected devices and hands-on technology.</p><div class="chips"><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">IoT</span><span class="chip">Wireless Technology</span></div></article>
+        </div>
+      </div>
+    </section>
 
-<section id="skills">
-    <h2>My Skills</h2>
-    <ul>
-        <li>SQL and Database Management</li>
-        <li>Python Programming</li>
-        <li>Microsoft Excel</li>
-        <li>Power BI and Tableau</li>
-        <li>SSIS and Data Integration</li>
-        <li>Data Visualization</li>
-    </ul>
-</section>
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Selected work & highlights</div>
+          <h2>Projects and experiences</h2>
+          <p class="lead">A mix of practical industrial work, academic activities and structured virtual experience programmes.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project">
+            <div class="tag">Industrial training · TF AMD</div>
+            <h3>Python Web Applications & Data Systems</h3>
+            <p>Developed and maintained Python-based web applications, worked with SQL databases and ETL processes, created dashboards, and carried out system testing, debugging and enhancements.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">SQL Server</span><span class="chip">ETL</span><span class="chip">Power BI</span><span class="chip">Tableau</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">Top 10 finalist · June 2026</div>
+            <h3>AWS × UTP GenAI Hackathon</h3>
+            <p>Contributed to an AI-powered Enterprise Intelligence platform concept to centralize company knowledge, support intelligent search and recommend process improvements.</p>
+            <div class="chips"><span class="chip">Generative AI</span><span class="chip">AWS concepts</span><span class="chip">Enterprise solutions</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">Student mentor · June 2026</div>
+            <h3>BotBuilders: EduSpark 2.0</h3>
+            <p>Mentored secondary school students in hands-on Arduino and robotics activities, guiding robot construction and mini robotics competitions while encouraging STEM learning.</p>
+            <div class="chips"><span class="chip">Arduino</span><span class="chip">Robotics</span><span class="chip">Mentoring</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">Virtual experience · January 2026</div>
+            <h3>AWS APAC Solutions Architecture — Forage</h3>
+            <p>Designed a simple, scalable hosting architecture using Elastic Beanstalk and explained the proposed solution and its cost considerations in plain language.</p>
+            <div class="chips"><span class="chip">AWS</span><span class="chip">Cloud architecture</span><span class="chip">Communication</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">Virtual experience · October 2025</div>
+            <h3>Electronic Arts Software Engineering — Forage</h3>
+            <p>Prepared a feature proposal, designed a class diagram, created C++ header files, and worked on a bug fix and data-structure improvement.</p>
+            <div class="chips"><span class="chip">C++</span><span class="chip">UML</span><span class="chip">Software engineering</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">Virtual experience · October 2025</div>
+            <h3>Mastercard Cybersecurity — Forage</h3>
+            <p>Identified potential security threats and phishing risks, then recommended improvements to security awareness training for higher-risk business areas.</p>
+            <div class="chips"><span class="chip">Cybersecurity</span><span class="chip">Phishing awareness</span><span class="chip">Risk analysis</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="projects">
-    <h2>My Projects</h2>
-    <h3>Data Analytics</h3>
-    <p>Exploring datasets using Python and SQL.</p>
-    <h3>Dashboard Development</h3>
-    <p>Creating dashboards to visualize and monitor data.</p>
-    <h3>Database Management</h3>
-    <p>Working with SQL databases and data integration.</p>
-</section>
+    <section id="experience" style="background:#eef2f9">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">My journey</div><h2>Education & involvement</h2></div>
+        <div class="two-col">
+          <div class="timeline">
+            <article class="card timeline-item">
+              <h3>Bachelor of Information Technology (Honours)</h3>
+              <div class="meta">Universiti Teknologi PETRONAS · Current</div>
+              <p>Undergraduate study in information technology.</p>
+            </article>
+            <article class="card timeline-item">
+              <h3>Foundation in Computing</h3>
+              <div class="meta">Universiti Teknologi PETRONAS · Completed September 2024</div>
+              <p>Built a foundation in computing and information technology.</p>
+            </article>
+            <article class="card timeline-item">
+              <h3>Student Exchange Programme</h3>
+              <div class="meta">Beijing Information Science & Technology University · May 2026</div>
+              <p>Eight-day programme focused on automation, artificial intelligence, academic workshops and cross-cultural collaboration.</p>
+            </article>
+          </div>
+          <div class="timeline">
+            <article class="card timeline-item">
+              <h3>IEM UTP</h3>
+              <div class="meta">January 2025 – Current</div>
+              <p>Participates in technical talks and professional development activities.</p>
+            </article>
+            <article class="card timeline-item">
+              <h3>Google Developer Student Club UTP</h3>
+              <div class="meta">January 2024 – Current</div>
+              <p>Participates in coding workshops and projects.</p>
+            </article>
+            <article class="card timeline-item">
+              <h3>UTP Griffin Esports · Secretary</h3>
+              <div class="meta">September 2023 – September 2025</div>
+              <p>Coordinated team operations and supported event organization.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="contact">
-    <h2>Contact Me</h2>
-    <p>GitHub: Add your GitHub profile link here.</p>
-    <p>LinkedIn: Add your LinkedIn profile link here.</p>
-    <p>Email: Add your email address here.</p>
-</section>
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Additional experience</div><h2>Other learning & achievements</h2></div>
+        <div class="panel">
+          <ul class="simple-list">
+            <li><strong>Student Exchange Programme:</strong> Beijing Information Science & Technology University, May 2026.</li>
+            <li><strong>FEXES 4.0 — FBB0015 Business Management:</strong> Managed a student-led sales project involving marketing, inventory and financial tracking, February 2024.</li>
+            <li><strong>Cloud Computing Fundamentals:</strong> SYNTECH Organization, UTP, January 2024.</li>
+            <li><strong>Languages:</strong> Fluent in Malay, English and Tamil.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-    <p>&copy; 2026 Jesslyn | Data Analyst Portfolio</p>
-</footer>
+    <section id="linkedin-projects" style="background:#eef2f9">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Academic projects · LinkedIn</div>
+          <h2>More technical projects</h2>
+          <p class="lead">Selected university projects from my LinkedIn profile, showing practical work across digital forensics, IoT, networking and software engineering.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project">
+            <div class="tag">TFB2143 · July 2026</div>
+            <h3>Computer Forensics: USB Data Leakage Incident Investigation</h3>
+            <p>Created an E01 forensic image of a 32GB USB drive using FTK Imager and verified integrity with SHA-256 hashing. Used Autopsy to identify and recover a deleted document from unallocated space, examined FAT32 structures and metadata, and reconstructed an incident timeline with chain-of-custody documentation.</p>
+            <div class="chips"><span class="chip">FTK Imager</span><span class="chip">Autopsy</span><span class="chip">FAT32</span><span class="chip">SHA-256</span><span class="chip">Digital Forensics</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">TFB2093 · January 2026</div>
+            <h3>IoT Flight Monitoring System</h3>
+            <p>Developed a Python-based flight monitoring system using the OpenSky Network API to collect aircraft telemetry over Perak. Used Pandas to clean and process aircraft identifiers, coordinates and altitude, stored data in CSV files, and created Matplotlib and geospatial visualizations to explore flight frequency and altitude patterns.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">OpenSky API</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Data Visualization</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">TFB1093 · May 2025</div>
+            <h3>Multi-Branch Network Design and Configuration</h3>
+            <p>Designed a multi-branch network topology connecting Beijing, Shanghai, Chengdu and Kuala Lumpur using eNSP. Configured DHCP, VLAN segmentation and OSPF dynamic routing, and used DNS, ICMP and Wireshark to test connectivity and examine TCP and UDP traffic.</p>
+            <div class="chips"><span class="chip">eNSP</span><span class="chip">DHCP</span><span class="chip">VLAN</span><span class="chip">OSPF</span><span class="chip">Wireshark</span></div>
+          </article>
+          <article class="card project">
+            <div class="tag">TFB1133 · May 2025</div>
+            <h3>MedBay – Clinic Record System</h3>
+            <p>Defined functional and non-functional requirements for a clinic patient record and prescription management system. Designed a four-layer architecture and role-based access for doctors, nurses, receptionists and administrators, covering patient registration, appointments, prescriptions and medical-record security.</p>
+            <div class="chips"><span class="chip">Software Engineering</span><span class="chip">System Architecture</span><span class="chip">Requirements Analysis</span><span class="chip">Access Control</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <section id="coursework">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Universiti Teknologi PETRONAS</div>
+          <h2>Relevant coursework</h2>
+          <p class="lead">Course titles and codes transcribed from the Courses section of my LinkedIn profile.</p>
+        </div>
+        <div class="panel">
+          <div class="two-col">
+            <div>
+              <h3 style="color:#14213d;margin-top:0">Computing & software</h3>
+              <ul class="simple-list">
+                <li><strong>PFB1012</strong> – Introduction to Oil &amp; Gas Industry</li>
+                <li><strong>TFB1013</strong> – Structured Programming</li>
+                <li><strong>TFB1023</strong> – Database Systems</li>
+                <li><strong>TFB1033</strong> – Object Oriented Programming</li>
+                <li><strong>TFB1053</strong> – Computer Systems</li>
+                <li><strong>TFB1063</strong> – Web Application and Interactive Programming</li>
+                <li><strong>TFB1103</strong> – Software Engineering</li>
+                <li><strong>TFB2033</strong> – Human and Computer Interaction</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="color:#14213d;margin-top:0">Data, networks & security</h3>
+              <ul class="simple-list">
+                <li><strong>TFB1093</strong> – Data Communication and Network</li>
+                <li><strong>TFB1113</strong> – Discrete Mathematics</li>
+                <li><strong>TFB2043</strong> – Information Assurance Security</li>
+                <li><strong>TFB2063</strong> – Data Science</li>
+                <li><strong>TFB2083</strong> – Statistics</li>
+                <li><strong>TFB2093</strong> – Internet of Things</li>
+                <li><strong>TFB2113</strong> – Computer Ethics and Cyber Law</li>
+                <li><strong>TFB2143</strong> – Computer Forensics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="kicker">Let's connect</div>
+      <h2>Interested in connecting?</h2>
+      <p>Feel free to reach out or explore my professional profile.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/jesslynhadrina/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn ghost" href="mailto:jesslyn_22011000@utp.edu.my">Send me an email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Jesslyn Hadrina Anthony · Personal Portfolio</footer>
 </body>
 </html>
